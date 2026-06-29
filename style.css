@@ -316,3 +316,57 @@
 .btn-submit:hover {
     background-color: #333333;
 }
+
+/* --- МОДАЛЬНОЕ ОКНО БЛАГОДАРНОСТИ --- */
+.modal-thanks {
+    display: none;              /* Изначально окно полностью скрыто */
+    position: fixed;            /* Фиксируем его поверх всего сайта */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Полупрозрачный темный фон для размытия сайта */
+    z-index: 9999;              /* Выталкиваем окно на самый передний план над всеми элементами */
+    justify-content: center;    /* Центрируем содержимое по горизонтали */
+    align-items: center;        /* Центрируем содержимое по вертикали */
+}
+
+.modal-content {
+    background-color: #ffffff;  /* Чистый белый фон карточки */
+    color: #1a1a1a;             /* Темный цвет текста */
+    padding: 50px 40px;
+    border-radius: 8px;         /* Скругление углов */
+    max-width: 450px;
+    width: 90%;                 /* Чтобы окно было адаптивным на мобильных экранах */
+    text-align: center;
+    position: relative;         /* Нужно для абсолютного позиционирования крестика закрытия */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); /* Глубокая дорогая тень */
+}
+
+.modal-content h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #666666;
+    line-height: 1.6;
+}
+
+/* Кнопка-крестик для закрытия (адаптированная под button) */
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    color: #999999;
+    cursor: pointer;
+    background: none;        /* Убираем серый фон кнопки */
+    border: none;            /* Убираем рамку кнопки */
+    padding: 0;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: #1a1a1a;
+}

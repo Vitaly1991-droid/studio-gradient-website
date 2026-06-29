@@ -8,104 +8,147 @@
 </head>
 <body>
 
-    <!-- Шапка сайта -->
-    <header class="main-header">
-        <div class="logo">ГРАДИЕНТ</div>
-        <nav class="nav-menu">
+    <!-- Шапка сайта. Тег header и роль banner говорят диктору, где он находится -->
+    <header class="main-header" role="banner">
+        <div class="logo" aria-label="Студия дизайна Градиент">ГРАДИЕНТ</div>
+        <!-- Тег nav сообщает, что это блок ссылок для навигации -->
+        <nav class="nav-menu" aria-label="Главное меню">
             <a href="#">Главная</a>
             <a href="#">Проекты</a>
             <a href="#">Цены</a>
             <a href="#">Контакты</a>
         </nav>
         <div class="header-contacts">
-            <a href="tel:+79991112233" class="phone">+7 (999) 111-22-33</a>
+            <a href="tel:+79991112233" class="phone" aria-label="Позвонить по телефону: +7 (999) 111-22-33">+7 (999) 111-22-33</a>
             <button class="btn-callback">Заказать звонок</button>
         </div>
     </header>
 
-    <!-- Главный экран (Hero Section) -->
-    <section class="hero-section">
-        <div class="hero-content">
-            <h1>Создаем премиальные интерьеры для загородных домов</h1>
-            <p>Эксклюзивный дизайн-проект и авторский ремонт под ключ от студии «Градиент». Контролируем каждый этап от чертежа до финального декора.</p>
-            <div class="hero-buttons">
-                <button class="btn-primary">Рассчитать стоимость</button>
-                <button class="btn-secondary">Смотреть портфолио</button>
+    <!-- Главный контент сайта упаковываем в тег main -->
+    <main>
+        <!-- Главный экран -->
+        <section class="hero-section" aria-label="Приветственный баннер">
+            <div class="hero-content">
+                <h1>Создаем премиальные интерьеры для загородных домов</h1>
+                <p>Эксклюзивный дизайн-проект и авторский ремонт под ключ от студии «Градиент». Контролируем каждый этап от чертежа до финального декора.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary">Рассчитать стоимость</button>
+                    <button class="btn-secondary">Смотреть портфолио</button>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Блок преимуществ (Features Section) -->
-    <section class="features-section">
-        <div class="feature-card">
-            <div class="feature-icon">✨</div>
-            <h3>Авторский надзор</h3>
-            <p>Лично контролируем соответствие строительных работ утвержденному дизайн-проекту.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">📐</div>
-            <h3>Точные чертежи</h3>
-            <p>Создаем детальные планы инженерных сетей и конструкций без единой ошибки.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">💼</div>
-            <h3>Фиксированная смета</h3>
-            <p>Цена ремонта прописывается в договоре и не меняется в процессе работы.</p>
-        </div>
-    </section>
+        <!-- Блок преимуществ -->
+        <section class="features-section" aria-label="Преимущества компании">
+            <div class="feature-card">
+                <!-- Обычные эмодзи скринридер прочитает коряво. Скрываем их через aria-hidden -->
+                <div class="feature-icon" aria-hidden="true">✨</div>
+                <h3>Авторский надзор</h3>
+                <p>Лично контролируем соответствие строительных работ утвержденному дизайн-проекту.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">📐</div>
+                <h3>Точные чертежи</h3>
+                <p>Создаем детальные планы инженерных сетей и конструкций без единой ошибки.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">💼</div>
+                <h3>Фиксированная смета</h3>
+                <p>Цена ремонта прописывается в договоре и не меняется в процессе работы.</p>
+            </div>
+        </section>
 
-    <!-- Блок портфолио (Portfolio Section) -->
-    <section class="portfolio-section">
-        <h2 class="section-title">Наши реализованные проекты</h2>
-        <div class="portfolio-grid">
+        <!-- Блок портфолио -->
+        <section class="portfolio-section" aria-label="Наше портфолио">
+            <h2 class="section-title">Наши реализованные проекты</h2>
+            <div class="portfolio-grid">
+                
+                <!-- Добавляем роль кнопки и tabindex, чтобы слепой мог кликать по карточкам с клавиатуры -->
+                <div class="portfolio-item" style="background-image: url('images/project-1.jpg');" role="button" tabindex="0" aria-label="Проект Gradiant House. Загородный дом, 350 квадратных метров.">
+                    <div class="item-overlay" aria-hidden="true">
+                        <h3>Gradiant House</h3>
+                        <p>Загородный дом, 350 м²</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" style="background-image: url('images/project-2.jpg');" role="button" tabindex="0" aria-label="Проект Minimal Loft. Резиденция в лесу, 210 квадратных метров.">
+                    <div class="item-overlay" aria-hidden="true">
+                        <h3>Minimal Loft</h3>
+                        <p>Резиденция в лесу, 210 м²</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" style="background-image: url('images/project-3.jpg');" role="button" tabindex="0" aria-label="Проект Forest Villa. Вилла у озера, 420 квадратных метров.">
+                    <div class="item-overlay" aria-hidden="true">
+                        <h3>Forest Villa</h3>
+                        <p>Вилла у озера, 420 м²</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" style="background-image: url('images/project-4.jpg');" role="button" tabindex="0" aria-label="Проект Scandi Nature. Коттедж, 180 квадратных метров.">
+                    <div class="item-overlay" aria-hidden="true">
+                        <h3>Scandi Nature</h3>
+                        <p>Коттедж, 180 м²</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Блок обратной связи -->
+        <section class="contact-section" aria-label="Форма обратной связи">
+            <div class="contact-container">
+                <div class="contact-text">
+                    <h2>Обсудим ваш будущий интерьер?</h2>
+                    <p>Оставьте заявку на бесплатную консультацию. Наш ведущий дизайнер свяжется с вами, ответит на вопросы и рассчитает предварительную смету проекта.</p>
+                </div>
+                
+                <!-- Обязательно связываем невидимые подписи с полями ввода для диктора -->
+                <form class="contact-form">
+                    <input type="text" placeholder="Ваше имя" aria-label="Введите ваше имя" required>
+                    <input type="tel" placeholder="Номер телефона" aria-label="Введите ваш номер телефона" required>
+                    <button type="submit" class="btn-submit">Отправить заявку</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Всплывающее окно благодарности. Атрибуты aria-modal и role="dialog" заставят скринридер сфокусироваться внутри окна -->
+    <div class="modal-thanks" id="thanksModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <!-- Кнопка-крестик должна иметь текстовое описание для слепых -->
+            <button class="close-modal" id="closeModal" aria-label="Закрыть всплывающее окно">&times;</button>
+            <h2 id="modalTitle">Спасибо за заявку! 🎉</h2>
+            <p>Мы уже передали ваши контакты ведущему дизайнеру студии «Градиент». Он свяжется с вами в течение 30 минут.</p>
+        </div>
+    </div>
+
+    <!-- Скрипт JavaScript (модифицирован для управления фокусом и доступностью) -->
+    <script>
+        const form = document.querySelector('.contact-form');
+        const modal = document.getElementById('thanksModal');
+        const closeBtn = document.getElementById('closeModal');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
             
-            <div class="portfolio-item" style="background-image: url('images/project-1.jpg');">
-                <div class="item-overlay">
-                    <h3>Gradiant House</h3>
-                    <p>Загородный дом, 350 м²</p>
-                </div>
-            </div>
+            modal.style.display = 'flex';
+            modal.setAttribute('aria-hidden', 'false'); // Сообщаем диктору, что окно открылось
+            closeBtn.focus(); // Автоматически переносим фокус слепого на кнопку закрытия
+            form.reset();
+        });
 
-            <div class="portfolio-item" style="background-image: url('images/project-2.jpg');">
-                <div class="item-overlay">
-                    <h3>Minimal Loft</h3>
-                    <p>Резиденция в лесу, 210 м²</p>
-                </div>
-            </div>
+        function closeModal() {
+            modal.style.display = 'none';
+            modal.setAttribute('aria-hidden', 'true'); // Сообщаем диктору, что окно закрыто
+        }
 
-            <div class="portfolio-item" style="background-image: url('images/project-3.jpg');">
-                <div class="item-overlay">
-                    <h3>Forest Villa</h3>
-                    <p>Вилла у озера, 420 м²</p>
-                </div>
-            </div>
-
-            <div class="portfolio-item" style="background-image: url('images/project-4.jpg');">
-                <div class="item-overlay">
-                    <h3>Scandi Nature</h3>
-                    <p>Коттедж, 180 м²</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-        <!-- Блок обратной связи (Contact Section) -->
-    <section class="contact-section">
-        <div class="contact-container">
-            <div class="contact-text">
-                <h2>Обсудим ваш будущий интерьер?</h2>
-                <p>Оставьте заявку на бесплатную консультацию. Наш ведущий дизайнер свяжется с вами, ответит на вопросы и рассчитает предварительную смету проекта.</p>
-            </div>
-            
-            <!-- Сама коммерческая форма -->
-            <form class="contact-form">
-                <input type="text" placeholder="Ваше имя" required>
-                <input type="tel" placeholder="Номер телефона" required>
-                <button type="submit" class="btn-submit">Отправить заявку</button>
-            </form>
-        </div>
-    </section>
-
+        closeBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
 </body>
 </html>
