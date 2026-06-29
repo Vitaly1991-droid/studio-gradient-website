@@ -1,0 +1,318 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-header {
+    display: flex;                  
+    justify-content: space-between; 
+    align-items: center;            
+    padding: 20px 40px;             
+    background-color: #1a1a1a;      
+    color: #ffffff;                 
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;            
+}
+
+.nav-menu a {
+    color: #cccccc;
+    text-decoration: none;          
+    margin: 0 15px;                 
+    font-size: 16px;
+    transition: color 0.3s ease;    
+}
+
+.nav-menu a:hover {
+    color: #ffffff;                 
+}
+
+.header-contacts {
+    display: flex;
+    align-items: center;
+    gap: 20px;                      
+}
+
+.phone {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-callback {
+    background-color: transparent;  
+    color: #ffffff;
+    border: 2px solid #ffffff;      
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;                
+    transition: all 0.3s ease;       
+}
+
+.btn-callback:hover {
+    background-color: #ffffff;      
+    color: #1a1a1a;                 
+}
+
+/* --- ГЛАВНЫЙ ЭКРАН --- */
+.hero-section {
+    height: calc(100vh - 74px);     
+    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('images/hero-bg.jpg');
+    background-size: cover;          
+    background-position: center;     
+    display: flex;
+    align-items: center;             
+    padding: 0 40px;                 
+}
+
+.hero-content {
+    max-width: 650px;                
+}
+
+.hero-content h1 {
+    font-size: 48px;                 
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #e0e0e0;
+    margin-bottom: 35px;             
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;                       
+}
+
+.btn-primary {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #e0e0e0;       
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #ffffff;
+    color: #1a1a1a;
+}
+
+/* --- БЛОК ПРЕИМУЩЕСТВ --- */
+.features-section {
+    display: flex;
+    justify-content: space-between; /* Равномерно распределяем 3 карточки по ширине */
+    gap: 30px;                      /* Задаем фиксированный отступ между карточками */
+    padding: 80px 40px;             /* Большие стильные отступы сверху и снизу блока */
+    background-color: #f9f9f9;      /* Мягкий, почти белый фоновый цвет для контраста */
+}
+
+.feature-card {
+    flex: 1;                        /* Каждая карточка берет равную долю ширины */
+    background-color: #ffffff;      /* Чистый белый фон самой карточки */
+    padding: 40px 30px;             /* Внутренние отступы внутри карточки */
+    border-radius: 8px;             /* Слегка скругляем углы */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Нежнейшая профессиональная тень */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Анимация для hover-эффекта */
+}
+
+/* Эффект при наведении курсора на карточку */
+.feature-card:hover {
+    transform: translateY(-10px);   /* Карточка плавно "приподнимается" вверх на 10 пикселей */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); /* Тень становится глубже */
+}
+
+.feature-icon {
+    font-size: 40px;                /* Делаем эмодзи-иконку крупной */
+    margin-bottom: 20px;            /* Отступ от иконки до заголовка */
+}
+
+.feature-card h3 {
+    font-size: 22px;
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.feature-card p {
+    font-size: 15px;
+    color: #666666;                 /* Приглушенный серый цвет для описания */
+    line-height: 1.6;
+}
+
+/* --- БЛОК ПОРТФОЛИО --- */
+.portfolio-section {
+    padding: 80px 40px;
+    background-color: #ffffff;
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* Создаем сетку из двух колонок с помощью Grid */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 30px;                             
+}
+
+.portfolio-item {
+    height: 400px;                         
+    background-size: cover;
+    background-position: center;
+    position: relative;                    
+    border-radius: 6px;
+    overflow: hidden;                      
+    cursor: pointer;
+}
+
+/* Эффект стильного темного напыления при наведении */
+.item-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);  
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;                            /* Изначально текст и фон скрыты */
+    transition: opacity 0.4s ease;         
+    padding: 20px;
+    text-align: center;
+}
+
+.item-overlay h3 {
+    color: #ffffff;
+    font-size: 26px;
+    margin-bottom: 10px;
+    transform: translateY(20px);           /* Текст плавно "всплывет" снизу */
+    transition: transform 0.4s ease;
+}
+
+.item-overlay p {
+    color: #cccccc;
+    font-size: 16px;
+    transform: translateY(20px);
+    transition: transform 0.4s ease;
+}
+
+/* Анимация при наведении мыши */
+.portfolio-item:hover .item-overlay {
+    opacity: 1;                            
+}
+
+.portfolio-item:hover .item-overlay h3,
+.portfolio-item:hover .item-overlay p {
+    transform: translateY(0);              
+}
+
+/* --- БЛОК ОБРАТНОЙ СВЯЗИ --- */
+.contact-section {
+    padding: 90px 40px;
+    background-color: #1a1a1a; /* Темный фон для финального акцента */
+    color: #ffffff;
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.contact-text {
+    max-width: 500px;
+}
+
+.contact-text h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.contact-text p {
+    color: #cccccc;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Стили формы */
+.contact-form {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 450px;
+}
+
+/* Стили полей ввода (инпутов) */
+.contact-form input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+/* Эффект при клике на поле ввода */
+.contact-form input:focus {
+    border-color: #1a1a1a; /* Рамка темнеет при фокусе */
+}
+
+/* Кнопка отправки */
+.btn-submit {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border: none;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #333333;
+}
