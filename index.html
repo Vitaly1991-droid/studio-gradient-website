@@ -103,10 +103,10 @@
                     <p>Оставьте заявку на бесплатную консультацию. Наш ведущий дизайнер свяжется с вами, ответит на вопросы и рассчитает предварительную смету проекта.</p>
                 </div>
                 
-                <!-- Обязательно связываем невидимые подписи с полями ввода для диктора -->
+                <!-- Форма обратной связи с правильными атрибутами name -->
                 <form class="contact-form">
-                    <input type="text" placeholder="Ваше имя" aria-label="Введите ваше имя" required>
-                    <input type="tel" placeholder="Номер телефона" aria-label="Введите ваш номер телефона" required>
+                    <input type="text" name="name" placeholder="Ваше имя" aria-label="Введите ваше имя" required>
+                    <input type="tel" name="phone" placeholder="Номер телефона" aria-label="Введите ваш номер телефона" required>
                     <button type="submit" class="btn-submit">Отправить заявку</button>
                 </form>
             </div>
@@ -123,24 +123,45 @@
         </div>
     </div>
 
-    <!-- Скрипт JavaScript (модифицирован для управления фокусом и доступностью) -->
+     <!-- Скрипт JavaScript для связи формы с бэкендом на Python -->
     <script>
         const form = document.querySelector('.contact-form');
         const modal = document.getElementById('thanksModal');
         const closeBtn = document.getElementById('closeModal');
 
-        form.addEventListener('submit', function(event) {
-            event.preventDefault();
-            
-            modal.style.display = 'flex';
-            modal.setAttribute('aria-hidden', 'false'); // Сообщаем диктору, что окно открылось
-            closeBtn.focus(); // Автоматически переносим фокус слепого на кнопку закрытия
-            form.reset();
+        // Отслеживаем отправку формы
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault(); // Запрещаем стандартную перезагрузку страницы
+
+            // 1. Собираем имя и телефон из полей ввода формы
+            const formData = new FormData(form);
+
+            try {
+                // 2. Отправляем данные на наш Python-сервер (маршрут /api/order)
+                const response = await fetch('/api/order', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    // 3. Если сервер сохранил данные в SQL — показываем окно благодарности
+                    modal.style.display = 'flex';
+                    modal.setAttribute('aria-hidden', 'false');
+                    closeBtn.focus(); // Переносим фокус на крестик для доступности
+                    form.reset();     // Сбрасываем поля формы
+                } else {
+                    alert('Упс! Произошла ошибка на сервере при сохранении заявки.');
+                }
+            } catch (error) {
+                console.error('Ошибка сети:', error);
+                alert('Не удалось связаться с сервером. Проверьте, запущен ли Uvicorn.');
+            }
         });
 
+        // Функция закрытия окна
         function closeModal() {
             modal.style.display = 'none';
-            modal.setAttribute('aria-hidden', 'true'); // Сообщаем диктору, что окно закрыто
+            modal.setAttribute('aria-hidden', 'true');
         }
 
         closeBtn.addEventListener('click', closeModal);
@@ -150,5 +171,6 @@
             }
         });
     </script>
+
 </body>
 </html>
