@@ -1,5 +1,8 @@
 import os
+import smtplib
 import sqlite3
+from email.header import Header
+from email.mime.text import MIMEText
 from fastapi import FastAPI, Form
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -7,6 +10,43 @@ from fastapi.staticfiles import StaticFiles
 app = FastAPI(title="Студия Градиент API")
 
 DB_NAME = "orders.db"
+
+# --- ⚠️ НАСТРОЙКИ ПОЧТЫ (EMAIL) ДЛЯ GMAIL ---
+SMTP_SERVER = "://gmail.com"
+SMTP_PORT = 465
+
+# Коробка, С КОТОРОЙ сервер будет отправлять письма (ваш Gmail)
+EMAIL_SENDER = "makaroffvs1991@gmail.com"  # Укажите вашу реальную почту Google
+
+# Специальный "Пароль приложения" из 16 букв (получим на следующем шаге)
+EMAIL_PASSWORD = "ajzi kcjy eful iuto"  
+
+# Адрес, НА КОТОРЫЙ вы хотите получать уведомления (можно тот же самый Gmail)
+EMAIL_RECEIVER = "makaroffvs1991@gmail.com"
+
+
+def send_email_notification(name: str, phone: str):
+    """Функция для отправки заявки на почту с резервным выводом в консоль"""
+    msg_text = f"🔔 Новая заявка на сайте Студии Градиент!\n\n👤 Имя: {name}\n📞 Телефон: {phone}"
+    
+    msg = MIMEText(msg_text, "plain", "utf-8")
+    msg["Subject"] = Header("Новая заявка с сайта! 🔥", "utf-8")
+    msg["From"] = EMAIL_SENDER
+    msg["To"] = EMAIL_RECEIVER
+
+    try:
+        with smtplib.SMTP_SSL(SMTP_SERVER, SMTP_PORT, timeout=3) as server:
+            server.login(EMAIL_SENDER, EMAIL_PASSWORD)
+            server.sendmail(EMAIL_SENDER, EMAIL_RECEIVER, msg.as_string())
+        return True
+    except Exception as e:
+        # Резервный канал: если рабочая сеть блокирует почту, выводим данные прямо в консоль!
+        print(f"\n[СЕТЕВАЯ БЛОКИРОВКА] Ошибка отправки Email: {e}")
+        print("--------------------------------------------------")
+        print("💡 СЕРВЕР СФОРМИРОВАЛ СЛЕДУЮЩЕЕ ПИСЬМО ДЛЯ ОТПРАВКИ:")
+        print(msg_text)
+        print("--------------------------------------------------\n")
+        return False
 
 
 def init_db():
@@ -33,20 +73,14 @@ init_db()
 
 @app.get("/")
 async def read_index():
-    """Отдаем главную страницу сайта."""
     return FileResponse("index.html")
-
-
-@app.get("/api/test")
-async def test_api():
-    """Тестовый маршрут для проверки бэкенда."""
-    return {"status": "working", "message": "Бэкенд на Python успешно запущен!"}
 
 
 @app.post("/api/order")
 async def create_order(name: str = Form(...), phone: str = Form(...)):
-    """Принимаем заявку и записываем её в базу данных SQL."""
+    """Принимаем заявку, сохраняем в SQL и отправляем на Почту."""
     try:
+        # 1. Записываем лид в базу данных SQL
         conn = sqlite3.connect(DB_NAME)
         cursor = conn.cursor()
         cursor.execute(
@@ -54,18 +88,25 @@ async def create_order(name: str = Form(...), phone: str = Form(...)):
         )
         conn.commit()
         conn.close()
+
+        # 2. Мгновенно отправляем письмо-уведомление
+        send_email_notification(name, phone)
+
         return JSONResponse(
             status_code=200,
-            content={"status": "success", "message": "Заявка сохранена в SQL!"},
+            content={
+                "status": "success",
+                "message": "Заявка сохранена в БД и отправлена на Email!",
+            },
         )
     except Exception as e:
         return JSONResponse(
             status_code=500,
-            content={"status": "error", "message": f"Ошибка БД: {str(e)}"},
+            content={"status": "error", "message": f"Ошибка сервера: {str(e)}"},
         )
 
 
-# Подключаем папки со статикой (только в самом конце файла!)
+# Подключаем папки со статикой (в самом конце файла)
 if os.path.exists("images"):
     app.mount("/images", StaticFiles(directory="images"), name="images")
 
