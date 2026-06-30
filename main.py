@@ -12,7 +12,7 @@ app = FastAPI(title="Студия Градиент API")
 DB_NAME = "orders.db"
 
 # --- ⚠️ НАСТРОЙКИ ПОЧТЫ (EMAIL) ДЛЯ GMAIL ---
-SMTP_SERVER = "://gmail.com"
+SMTP_SERVER = "74.125.131.108"  # Прямой IP-адрес ://gmail.com
 SMTP_PORT = 465
 
 # Коробка, С КОТОРОЙ сервер будет отправлять письма (ваш Gmail)
