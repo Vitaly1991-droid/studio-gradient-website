@@ -370,3 +370,107 @@
 .close-modal:hover {
     color: #1a1a1a;
 }
+
+/* --- СТРАНИЦА ЦЕН И КАЛЬКУЛЯТОР --- */
+.calculator-section {
+    padding: 60px 40px;
+    background-color: #f9f9f9;
+    min-height: calc(100vh - 74px);
+}
+
+.calc-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+.calc-panel {
+    flex: 1;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.calc-group {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.calc-group label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.calc-select, .calc-input {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 16px;
+    outline: none;
+}
+
+.calc-select:focus, .calc-input:focus {
+    border-color: #1a1a1a;
+}
+
+.checkboxes label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 400;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.calc-result-box {
+    width: 350px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    border-top: 4px solid #1a1a1a;
+}
+
+.calc-result-box h2 {
+    font-size: 18px;
+    color: #666666;
+    margin-bottom: 15px;
+}
+
+.total-price-display {
+    font-size: 42px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+/* --- СТРАНИЦА ПОРТФОЛИО С ФИЛЬТРАМИ --- */
+.portfolio-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.btn-filter {
+    background-color: transparent;
+    color: #1a1a1a;
+    border: 2px solid #1a1a1a;
+    padding: 10px 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-filter:hover, .btn-filter.active {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}

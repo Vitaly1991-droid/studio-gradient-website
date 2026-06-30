@@ -70,10 +70,25 @@ def init_db():
 # Инициализируем базу данных при старте
 init_db()
 
-
 @app.get("/")
 async def read_index():
+    """Отдаем главную страницу сайта."""
     return FileResponse("index.html")
+
+
+# --- НОВЫЕ МАРШРУТЫ ДЛЯ МНОГОСТРАНИЧНОГО САЙТА ---
+
+
+@app.get("/projects")
+async def read_projects():
+    """Отдаем страницу расширенного портфолио."""
+    return FileResponse("projects.html")
+
+
+@app.get("/prices")
+async def read_prices():
+    """Отдаем страницу с калькулятором цен."""
+    return FileResponse("prices.html")
 
 
 @app.post("/api/order")

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стоимость услуг и калькулятор ремонта | Студия "Градиент"</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта дублируется (для MPA сайтов это норма) -->
+    <header class="main-header" role="banner">
+        <div class="logo" aria-label="Студия дизайна Градиент">ГРАДИЕНТ</div>
+        <nav class="nav-menu" aria-label="Главное меню">
+            <a href="/">Главная</a>
+            <a href="/projects">Проекты</a>
+            <a href="/prices">Цены</a>
+            <a href="/#contact-form-section">Контакты</a>
+        </nav>
+        <div class="header-contacts">
+            <a href="tel:+79991112233" class="phone" aria-label="Позвонить по телефону: +7 (999) 111-22-33">+7 (999) 111-22-33</a>
+            <button class="btn-callback">Заказать звонок</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Секция интерактивного калькулятора -->
+        <section class="calculator-section" aria-label="Калькулятор стоимости дизайн-проекта">
+            <h1 class="section-title">Рассчитайте стоимость вашего проекта</h1>
+            
+            <div class="calc-container">
+                <!-- Панель управления калькулятором -->
+                <div class="calc-panel">
+                    <div class="calc-group">
+                        <label for="roomType">Тип вашего жилья:</label>
+                        <select id="roomType" class="calc-select">
+                            <option value="1500">Загородный дом (от 1500 ₽/м²)</option>
+                            <option value="2000">Премиум вилла (от 2000 ₽/м²)</option>
+                            <option value="1200">Таунхаус (от 1200 ₽/м²)</option>
+                        </select>
+                    </div>
+
+                    <div class="calc-group">
+                        <label for="areaInput">Площадь помещения (в м²):</label>
+                        <input type="number" id="areaInput" class="calc-input" value="100" min="10" max="1000">
+                    </div>
+
+                    <div class="calc-group checkboxes">
+                        <legend style="font-weight: 600; margin-bottom: 10px;">Дополнительные услуги:</legend>
+                        <label>
+                            <input type="checkbox" id="supervision" value="30000"> Авторский надзор (+30 000 ₽)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="engineering" value="25000"> План инженерных сетей (+25 000 ₽)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Блок вывода итоговой стоимости -->
+                <div class="calc-result-box">
+                    <h2>Предварительная стоимость:</h2>
+                    <p class="total-price-display"><span id="totalPrice">150 000</span> ₽</p>
+                    <p style="font-size: 14px; color: #666666; margin-bottom: 20px;">*В расчет включена базовая стоимость чертежей, визуализации и подбора материалов.</p>
+                    <a href="/#contact-form-section" class="btn-primary" style="text-decoration: none; display: inline-block; text-align: center;">Обсудить проект</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Интерактивная логика калькулятора на JavaScript -->
+    <script>
+        const roomType = document.getElementById('roomType');
+        const areaInput = document.getElementById('areaInput');
+        const supervision = document.getElementById('supervision');
+        const engineering = document.getElementById('engineering');
+        const totalPriceDisplay = document.getElementById('totalPrice');
+
+        function calculatePrice() {
+            const pricePerMeter = parseInt(roomType.value);
+            const area = parseInt(areaInput.value) || 0;
+            
+            // Базовый расчет: цена за метр * площадь
+            let total = pricePerMeter * area;
+
+            // Добавляем доп. услуги, если галочки стоят
+            if (supervision.checked) total += parseInt(supervision.value);
+            if (engineering.checked) total += parseInt(engineering.value);
+
+            # Форматируем вывод числа с красивыми пробелами (например, 150 000)
+            totalPriceDisplay.textContent = total.toLocaleString('ru-RU');
+        }
+
+        # Вешаем слушатели событий на все элементы управления
+        roomType.addEventListener('change', calculatePrice);
+        areaInput.addEventListener('input', calculatePrice);
+        supervision.addEventListener('change', calculatePrice);
+        engineering.addEventListener('change', calculatePrice);
+    </script>
+</body>
+</html>
