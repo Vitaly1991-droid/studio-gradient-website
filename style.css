@@ -197,7 +197,6 @@
     position: relative;                    
     border-radius: 6px;
     overflow: hidden;                      
-    cursor: pointer;
 }
 
 /* Эффект стильного темного напыления при наведении */
@@ -474,4 +473,66 @@
 .btn-filter:hover, .btn-filter.active {
     background-color: #1a1a1a;
     color: #ffffff;
+}
+
+/* --- ПОДВАЛ САЙТА (FOOTER) --- */
+.main-footer {
+    background-color: #111111; /* Еще более глубокий черный цвет для подвала */
+    color: #ffffff;
+    padding: 60px 40px 20px 40px;
+    border-top: 1px solid #222222;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap; /* Чтобы на смартфонах блоки красиво падали друг под друга */
+}
+
+.footer-info, .footer-address, .footer-socials {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-info p {
+    color: #999999;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.main-footer h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-links a {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid #222222;
+    text-align: center;
+    color: #666666;
+    font-size: 13px;
 }

@@ -17,7 +17,7 @@
             <a href="/">Главная</a>
             <a href="/projects">Проекты</a>
             <a href="/prices">Цены</a>
-            <a href="#contact-form-section">Контакты</a>
+            <a href="#contacts-footer">Контакты</a>
         </nav>
         <div class="header-contacts">
             <a href="tel:+79991112233" class="phone" aria-label="Позвонить по телефону: +7 (999) 111-22-33">+7 (999) 111-22-33</a>
@@ -67,27 +67,27 @@
             </div>
         </section>
 
-        <!-- Блок портфолио -->
-        <section class="portfolio-section" aria-label="Наше портфолио">
+        <!-- Блок портфолио на Главной (Карточки стали просто изображениями) -->
+        <section class="portfolio-section" aria-label="Примеры наших проектов">
             <h2 class="section-title">Наши реализованные проекты</h2>
             <div class="portfolio-grid">
                 
-                <!-- Добавляем роль кнопки и tabindex, чтобы слепой мог кликать по карточкам с клавиатуры -->
-                <div class="portfolio-item" style="background-image: url('images/project-1.jpg');" role="button" tabindex="0" aria-label="Проект Gradiant House. Загородный дом, 350 квадратных метров.">
+                <!-- Мы убрали role="button" и tabindex, но оставили aria-label, чтобы слепой человек понимал, что изображено на картинке -->
+                <div class="portfolio-item" style="background-image: url('images/project-1.jpg');" aria-label="Фотография интерьера: Проект Gradiant House. Загородный дом, 350 м²">
                     <div class="item-overlay" aria-hidden="true">
                         <h3>Gradiant House</h3>
                         <p>Загородный дом, 350 м²</p>
                     </div>
                 </div>
 
-                <div class="portfolio-item" style="background-image: url('images/project-2.jpg');" role="button" tabindex="0" aria-label="Проект Minimal Loft. Резиденция в лесу, 210 квадратных метров.">
+                <div class="portfolio-item" style="background-image: url('images/project-2.jpg');" aria-label="Фотография интерьера: Проект Minimal Loft. Резиденция в лесу, 210 м²">
                     <div class="item-overlay" aria-hidden="true">
                         <h3>Minimal Loft</h3>
                         <p>Резиденция в лесу, 210 м²</p>
                     </div>
                 </div>
 
-                <div class="portfolio-item" style="background-image: url('images/project-3.jpg');" role="button" tabindex="0" aria-label="Проект Forest Villa. Вилла у озера, 420 квадратных метров.">
+                <div class="portfolio-item" style="background-image: url('images/project-3.jpg');" aria-label="Проект Forest Villa. Вилла у озера, 420 квадратных метров.">
                     <div class="item-overlay" aria-hidden="true">
                         <h3>Forest Villa</h3>
                         <p>Вилла у озера, 420 м²</p>
@@ -120,6 +120,39 @@
                 </form>
             </div>
         </section>
+
+    <!-- Подвал сайта (Footer) с контактной информацией -->
+    <footer class="main-footer" id="contacts-footer" role="contentinfo" aria-label="Контакты и юридическая информация">
+        <div class="footer-container">
+            <!-- Блок 1: О компании -->
+            <div class="footer-info">
+                <div class="logo" style="padding: 0; margin-bottom: 15px;">ГРАДИЕНТ</div>
+                <p>Проектируем и реализуем премиальные интерьеры для загородных резиденций с 2016 года.</p>
+            </div>
+            
+            <!-- Блок 2: Адрес и часы работы -->
+            <div class="footer-address">
+                <h3>Наш офис</h3>
+                <address style="font-style: normal; color: #cccccc; line-height: 1.6;">
+                    <p>г. Санкт-Петербург, ул. Большая Морская, д. 22</p>
+                    <p>Ежедневно: с 10:00 до 20:00</p>
+                </address>
+            </div>
+
+            <!-- Блок 3: Социальные сети -->
+            <div class="footer-socials">
+                <h3>Мы в соцсетях</h3>
+                <div class="social-links">
+                    <a href="https://vk.com" target="_blank" rel="noopener" aria-label="Мы ВКонтакте (откроется в новой вкладке)">ВКонтакте</a>
+                    <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Наше портфолио на Pinterest (откроется в новой вкладке)">Pinterest</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Студия дизайна «Градиент». Все права защищены. Разработка сайта — Виталий Макаров.</p>
+        </div>
+    </footer>
+
     </main>
 
     <!-- Всплывающее окно благодарности. Атрибуты aria-modal и role="dialog" заставят скринридер сфокусироваться внутри окна -->
