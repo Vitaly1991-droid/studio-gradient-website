@@ -27,59 +27,61 @@
     </header>
 
     <main>
+        <!-- Используем класс portfolio-section, чтобы вернуть отступы от краев экрана -->
         <section class="portfolio-section" aria-label="Каталог наших проектов">
             <h1 class="section-title">Архив выполненных работ</h1>
 
-            <!-- Кнопки интерактивного фильтра проектов -->
+            <!-- Кнопки фильтра -->
             <div class="portfolio-filters" role="group" aria-label="Фильтрация проектов">
                 <button class="btn-filter active" data-filter="all">Все объекты</button>
-                <button class="btn-filter" data-filter="house">Дома</button>
-                <button class="btn-filter" data-filter="villa">Виллы</button>
+                <button class="btn-filter" data-filter="interior">Интерьеры</button>
+                <button class="btn-filter" data-filter="exterior">Экстерьеры</button>
             </div>
             
-            <!-- Сетка проектов (6 штук для масштаба) -->
+            <!-- Вернули класс portfolio-grid для правильной сетки -->
             <div class="portfolio-grid">
                 
-                <div class="portfolio-item" data-category="house" style="background-image: url('images/project-1.jpg');" aria-label="Проект Gradiant House. Загородный дом, 350 м²">
+                <!-- 3 Интерьера (Вернули оригинальный класс portfolio-item для анимации) -->
+                <div class="portfolio-item" data-category="interior" style="background-image: url('images/project-1.jpg');" aria-label="Проект Gradiant House. Дизайн кухни, 350 м²">
                     <div class="item-overlay" aria-hidden="true">
                         <h3>Gradiant House</h3>
-                        <p>Загородный дом, 350 м²</p>
+                        <p>Дизайн кухни, 350 м²</p>
                     </div>
                 </div>
 
-                <div class="portfolio-item" data-category="villa" style="background-image: url('images/project-2.jpg');" aria-label="Проект Minimal Loft. Резиденция в лесу, 210 м²">
+                <div class="portfolio-item" data-category="interior" style="background-image: url('images/project-2.jpg');" aria-label="Проект Minimal Loft. Дизайн спальни, 210 м²">
                     <div class="item-overlay" aria-hidden="true">
                         <h3>Minimal Loft</h3>
-                        <p>Резиденция в лесу, 210 м²</p>
+                        <p>Дизайн спальни, 210 м²</p>
                     </div>
                 </div>
 
-                <div class="portfolio-item" data-category="villa" style="background-image: url('images/project-3.jpg');" aria-label="Проект Forest Villa. Вилла у озера, 420 м²">
+                <div class="portfolio-item" data-category="interior" style="background-image: url('images/project-3.jpg');" aria-label="Проект Luxury Bathroom. Дизайн ванной, 120 м²">
                     <div class="item-overlay" aria-hidden="true">
-                        <h3>Forest Villa</h3>
-                        <p>Вилла у озера, 420 м²</p>
+                        <h3>Luxury Bathroom</h3>
+                        <p>Дизайн ванной, 120 м²</p>
                     </div>
                 </div>
 
-                <div class="portfolio-item" data-category="house" style="background-image: url('images/project-4.jpg');" aria-label="Проект Scandi Nature. Коттедж, 180 м²">
+                <!-- 3 Экстерьера -->
+                <div class="portfolio-item" data-category="exterior" style="background-image: url('images/project-4.jpg');" aria-label="Проект Scandi Nature. Терраса на закате, 180 м²">
                     <div class="item-overlay" aria-hidden="true">
                         <h3>Scandi Nature</h3>
-                        <p>Коттедж, 180 м²</p>
+                        <p>Терраса на закате, 180 м²</p>
                     </div>
                 </div>
 
-                <!-- Добавляем еще 2 плитки для демонстрации масштаба каталога -->
-                <div class="portfolio-item" data-category="house" style="background-image: url('images/project-1.jpg');" aria-label="Проект Eco Timber. Современный брусовой дом, 280 м²">
+                <div class="portfolio-item" data-category="exterior" style="background-image: url('images/project-5.jpg');" aria-label="Проект Eco Timber. Фасад загородной виллы, 280 м²">
                     <div class="item-overlay" aria-hidden="true">
                         <h3>Eco Timber</h3>
-                        <p>Брусовой дом, 280 м²</p>
+                        <p>Фасад загородной виллы, 280 м²</p>
                     </div>
                 </div>
 
-                <div class="portfolio-item" data-category="villa" style="background-image: url('images/project-3.jpg');" aria-label="Проект Neo Classic. Премиум особняк, 510 м²">
+                <div class="portfolio-item" data-category="exterior" style="background-image: url('images/project-6.jpg');" aria-label="Проект Forest Residence. Особняк в лесу, 510 м²">
                     <div class="item-overlay" aria-hidden="true">
-                        <h3>Neo Classic</h3>
-                        <p>Премиум особняк, 510 м²</p>
+                        <h3>Forest Residence</h3>
+                        <p>Особняк в лесу, 510 м²</p>
                     </div>
                 </div>
 
@@ -87,14 +89,18 @@
         </section>
     </main>
 
-    <!-- JS Логика фильтрации без перезагрузки страницы -->
+    <!-- Копирайт автора на внутренних страницах -->
+    <footer class="sub-footer">
+        <p>&copy; 2026 Студия дизайна «Градиент». Все права защищены. Разработка сайта — Виталий Макаров.</p>
+    </footer>
+
+    <!-- Обновленный рабочий JS скрипт под оригинальные классы -->
     <script>
         const filterButtons = document.querySelectorAll('.btn-filter');
-        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        const portfolioItems = document.querySelectorAll('.portfolio-item'); // Слушаем класс portfolio-item
 
         filterButtons.forEach(button => {
             button.addEventListener('click', () => {
-                // Убираем активный класс у всех кнопок и добавляем кликнутой
                 filterButtons.forEach(btn => btn.classList.remove('active'));
                 button.classList.add('active');
 
@@ -103,9 +109,9 @@
                 portfolioItems.forEach(item => {
                     const itemCategory = item.getAttribute('data-category');
                     
-                    // Переключаем видимость карточек по категориям
+                    // Используем пустые кавычки '', чтобы сетка автоматически перестраивалась без дыр
                     if (filterValue === 'all' || filterValue === itemCategory) {
-                        item.style.display = 'block';
+                        item.style.display = ''; 
                     } else {
                         item.style.display = 'none';
                     }

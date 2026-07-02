@@ -184,13 +184,13 @@
 }
 
 /* Создаем сетку из двух колонок с помощью Grid */
-.portfolio-grid {
+.portfolio-grid, .portfolio-page-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr); 
     gap: 30px;                             
 }
 
-.portfolio-item {
+.portfolio-item, .portfolio-page-item {
     height: 400px;                         
     background-size: cover;
     background-position: center;
@@ -535,4 +535,23 @@
     text-align: center;
     color: #666666;
     font-size: 13px;
+}
+
+/* Отступы для панели кнопок фильтрации */
+.portfolio-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+/* --- МИНИ-ПОДВАЛ ДЛЯ ВНУТРЕННИХ СТРАНИЦ (ПРЕМИУМ ЧЁРНЫЙ) --- */
+.sub-footer {
+    padding: 30px 40px;
+    background-color: #111111;   /* Глубокий чёрный цвет, как в подвале главной */
+    text-align: center;
+    border-top: 1px solid #222222; /* Тёмная аккуратная разделительная линия */
+    color: #666666;              /* Тот же фирменный серый цвет для копирайта */
+    font-size: 13px;
+    width: 100%;
 }
