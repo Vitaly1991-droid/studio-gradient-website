@@ -31,15 +31,27 @@
         <section class="calculator-section" aria-label="Калькулятор стоимости дизайн-проекта">
             <h1 class="section-title">Рассчитайте стоимость вашего проекта</h1>
             
+            <!-- Исправленный контейнер калькулятора -->
             <div class="calc-container">
-                <!-- Панель управления калькулятором -->
+                
+                <!-- Панель управления (Левая часть) -->
                 <div class="calc-panel">
+                    
+                    <div class="calc-group">
+                        <label for="projectType">Направление проекта:</label>
+                        <select id="projectType" class="calc-select">
+                            <option value="interior">Дизайн интерьера</option>
+                            <option value="exterior">Дизайн экстерьера (фасады)</option>
+                            <option value="complex">Все включено (Интерьер + Экстерьер) 🎉</option>
+                        </select>
+                    </div>
+
                     <div class="calc-group">
                         <label for="roomType">Тип вашего жилья:</label>
                         <select id="roomType" class="calc-select">
-                            <option value="1500">Загородный дом (от 1500 ₽/м²)</option>
-                            <option value="2000">Премиум вилла (от 2000 ₽/м²)</option>
-                            <option value="1200">Таунхаус (от 1200 ₽/м²)</option>
+                            <option value="1500">Загородный дом (от 1 500 ₽/м²)</option>
+                            <option value="2000">Премиум вилла (от 2 000 ₽/м²)</option>
+                            <option value="1200">Таунхаус (от 1 200 ₽/м²)</option>
                         </select>
                     </div>
 
@@ -59,13 +71,14 @@
                     </div>
                 </div>
 
-                <!-- Блок вывода итоговой стоимости -->
+                <!-- Блок вывода итоговой стоимости (Правая часть) -->
                 <div class="calc-result-box">
                     <h2>Предварительная стоимость:</h2>
                     <p class="total-price-display"><span id="totalPrice">150 000</span> ₽</p>
-                    <p style="font-size: 14px; color: #666666; margin-bottom: 20px;">*В расчет включена базовая стоимость чертежей, визуализации и подбора материалов.</p>
-                    <a href="/#contact-form-section" class="btn-primary" style="text-decoration: none; display: inline-block; text-align: center;">Обсудить проект</a>
+                    <p style="font-size: 14px; color: #666666; margin-bottom: 20px;">*В расчет включена базовая стоимость чертежей, 3D-визуализации, спецификации материалов и планов коммуникаций.</p>
+                    <a href="/#contact-form-section" class="btn-primary" style="text-decoration: none; display: inline-block; text-align: center; width: 100%;">Обсудить проект</a>
                 </div>
+
             </div>
         </section>
     </main>
@@ -75,8 +88,9 @@
         <p>&copy; 2026 Студия дизайна «Градиент». Все права защищены. Разработка сайта — Виталий Макаров.</p>
     </footer>
 
-    <!-- Интерактивная логика калькулятора на JavaScript -->
     <script>
+        // Находим все элементы управления
+        const projectType = document.getElementById('projectType');
         const roomType = document.getElementById('roomType');
         const areaInput = document.getElementById('areaInput');
         const supervision = document.getElementById('supervision');
@@ -84,25 +98,48 @@
         const totalPriceDisplay = document.getElementById('totalPrice');
 
         function calculatePrice() {
-            const pricePerMeter = parseInt(roomType.value);
+            const currentProjectType = projectType.value;
+            const pricePerMeter = parseInt(roomType.value) || 0;
             const area = parseInt(areaInput.value) || 0;
             
-            // Базовый расчет: цена за метр * площадь
-            let total = pricePerMeter * area;
+            let basePrice = pricePerMeter * area;
+            let total = 0;
 
-            // Добавляем доп. услуги, если галочки стоят
-            if (supervision.checked) total += parseInt(supervision.value);
-            if (engineering.checked) total += parseInt(engineering.value);
+            if (currentProjectType === 'interior' || currentProjectType === 'exterior') {
+                // Если выбрано что-то одно, цена стандартная
+                total = basePrice;
+            } else if (currentProjectType === 'complex') {
+                // Если комплекс: Интерьер + Экстерьер = двойная базовая стоимость,
+                // но мы даем клиенту скидку 20% (умножаем на 0.8) за опт!
+                total = (basePrice * 2) * 0.8;
+            }
 
-            # Форматируем вывод числа с красивыми пробелами (например, 150 000)
-            totalPriceDisplay.textContent = total.toLocaleString('ru-RU');
+            // Прибавляем дополнительные фиксированные услуги
+            if (supervision && supervision.checked) {
+                total += parseInt(supervision.value) || 0;
+            }
+            if (engineering && engineering.checked) {
+                total += parseInt(engineering.value) || 0;
+            }
+
+            // Выводим отформатированный результат
+            if (totalPriceDisplay) {
+                totalPriceDisplay.textContent = Math.round(total).toLocaleString('ru-RU');
+            }
         }
 
-        # Вешаем слушатели событий на все элементы управления
-        roomType.addEventListener('change', calculatePrice);
-        areaInput.addEventListener('input', calculatePrice);
-        supervision.addEventListener('change', calculatePrice);
-        engineering.addEventListener('change', calculatePrice);
+        // Вешаем слушатели событий на все изменения
+        if (projectType) projectType.addEventListener('change', calculatePrice);
+        if (roomType) roomType.addEventListener('change', calculatePrice);
+        if (areaInput) {
+            areaInput.addEventListener('input', calculatePrice);
+            areaInput.addEventListener('change', calculatePrice);
+        }
+        if (supervision) supervision.addEventListener('change', calculatePrice);
+        if (engineering) engineering.addEventListener('change', calculatePrice);
+
+        // Считаем сразу при загрузке страницы
+        document.addEventListener('DOMContentLoaded', calculatePrice);
     </script>
 </body>
 </html>
